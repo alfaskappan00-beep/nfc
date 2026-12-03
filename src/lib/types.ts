@@ -1,0 +1,9 @@
+export type Shop={id:string;name:string;slug:string;color:string;review_url:string|null;active:boolean;manager:string|null;taps:number;taps_today:number;taps_month:number;clicks:number;points:number;satisfaction:number|null;review:{total_reviews:number;average_rating:number|null;source:string;created_at:string}|null;review_baseline:number|null};
+export type Card={id:string;shop_id:string|null;token:string;label:string;active:boolean;replaced_by:string|null};
+export type Category={id:string;name:string;code:string;points:number;active:boolean};
+export type Profile={id:string;full_name:string;role:string;shop_id:string|null;active:boolean};
+export type Ledger={id:string;shop_id:string;manager_id:string;points:number;reason:string;created_at:string;reversal_of:string|null};
+export type Feedback={id:string;shop_id:string;rating:number;message:string;created_at:string};
+export type Rank={id:string;full_name:string;shop_name:string;shop_id:string;points:number;previous_points:number;rank:number;satisfaction:number|null;audit:number|null};
+export type Snapshot={id:string;shop_id:string;total_reviews:number;average_rating:number|null;source:string;note:string;created_at:string};
+export type Dashboard={shops:Shop[];daily:{day:string;taps:number}[];cards:Card[];categories:Category[];feedback:Feedback[];ledger:Ledger[];snapshots:Snapshot[];profiles:{shop_id:string;location_name:string;connected:boolean;last_synced_at:string|null}[];users:Profile[];audit:{id:number;action:string;entity:string;created_at:string}[];leaderboard:Rank[]};
